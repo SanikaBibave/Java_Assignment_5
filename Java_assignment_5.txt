@@ -1,0 +1,124 @@
+PART-A THEORY QUESTIONS
+1. Difference between default, parameterized, and copy constructors
+A default constructor is a constructor that does not take any parameters. If a programmer does not create any constructor in a class, Java automatically provides a default constructor. Its main purpose is to initialize objects with default values such as 0 for numbers, null for objects, and false for boolean variables. Default constructors help in creating objects easily without passing any data at the time of object creation.
+A parameterized constructor accepts parameters and is used to initialize objects with specific values provided at runtime. This gives more control over object initialization. A copy constructor is used to create a new object by copying the values of another existing object of the same class. Java does not provide a built-in copy constructor, but it can be created manually. Copy constructors are useful when we want duplicate objects with the same data without affecting the original object.
+2. What is the use of the this keyword?
+The this keyword in Java is used to refer to the current object of a class. It is mainly used to differentiate between instance variables and local variables when they have the same name. By using this. Variable Name, Java understands that we are referring to the instance variable of the class and not the local variable inside the method or constructor.
+Apart from this, the this keyword can also be used to call another constructor of the same class, known as constructor chaining. It can be passed as an argument to a method or returned from a method. Overall, this improves code clarity and helps avoid confusion while working with instance members of a class.
+3. What is the use of the super keyword?
+The super keyword in Java is used to refer to the immediate parent class object. It is commonly used to access parent class variables and methods when they are hidden by child class members with the same name. Using super.variableName or super.methodName() ensures that the parent class version is accessed instead of the child class version.
+The super keyword is also used to call the parent class constructor. This is especially useful in inheritance where initialization of the parent class is required before the child class. By using super(), we can reuse parent class constructors and maintain proper object initialization in an inheritance hierarchy.
+4. What is a static keyword used for?
+The static keyword in Java is used to create class-level variables and methods. A static member belongs to the class rather than to any specific object. This means static variables are shared among all objects of the class, and memory is allocated only once. Static variables are commonly used for constants and values that should be common to all objects.
+Static methods can be called without creating an object of the class. They can access only static data directly and cannot use non-static instance variables. The main() method is the best example of a static method, as it is executed by the JVM without creating an object. The static keyword improves memory efficiency and supports better program structure.
+5. What are static blocks and static methods?
+A static block is used to initialize static variables and is executed only once when the class is loaded into memory. It runs before the main() method and is useful when complex initialization logic is required. Static blocks are mainly used for initializing resources such as database connections or configuration settings.
+A static method belongs to the class and not to an object. It can be called directly using the class name and does not require object creation. Static methods can access only static members of the class directly. They are mainly used for utility or helper methods where object state is not required.
+PART-B Practicle Questions:
+1. Program to find sum of n natural numbers
+import java.util.Scanner;
+
+class SumOfNaturalNumbers {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int n = sc.nextInt();
+
+        int sum = 0;
+
+        for (int i = 1; i <= n; i++) {
+            sum = sum + i;
+        }
+
+        System.out.println("Sum of first " + n + " natural numbers is: " + sum);
+    }
+}
+2. Program to reverse a String
+import java.util.Scanner;
+
+class ReverseString {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a string: ");
+        String str = sc.nextLine();
+
+        String reverse = "";
+
+        for (int i = str.length() - 1; i >= 0; i--) {
+            reverse = reverse + str.charAt(i);
+        }
+
+        System.out.println("Reversed string is: " + reverse);
+    }
+}
+3. Program to check if a String is palindrome
+import java.util.Scanner;
+
+class PalindromeString {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a string: ");
+        String str = sc.nextLine();
+
+        String reverse = "";
+
+        for (int i = str.length() - 1; i >= 0; i--) {
+            reverse = reverse + str.charAt(i);
+        }
+
+        if (str.equalsIgnoreCase(reverse)) {
+            System.out.println("The string is a Palindrome");
+        } else {
+            System.out.println("The string is NOT a Palindrome");
+        }
+    }
+}
+4. Program to count vowels and consonants in a String
+import java.util.Scanner;
+
+class CountVowelsConsonants {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a string: ");
+        String str = sc.nextLine();
+
+        int vowels = 0, consonants = 0;
+        str = str.toLowerCase();
+
+        for (int i = 0; i < str.length(); i++) {
+            char ch = str.charAt(i);
+
+            if (ch >= 'a' && ch <= 'z') {
+                if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') {
+                    vowels++;
+                } else {
+                    consonants++;
+                }
+            }
+        }
+
+        System.out.println("Number of vowels: " + vowels);
+        System.out.println("Number of consonants: " + consonants);
+    }
+}
+5. Program to count words in a sentence
+import java.util.Scanner;
+
+class WordCount {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a sentence: ");
+        String sentence = sc.nextLine();
+
+        String[] words = sentence.trim().split("\\s+");
+        int count = words.length;
+
+        System.out.println("Number of words: " + count);
+    }
+}
+
